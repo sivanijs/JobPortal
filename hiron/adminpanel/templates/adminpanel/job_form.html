@@ -1,0 +1,27 @@
+{% extends "adminpanel/base.html" %}
+{% block title %}Job{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% if mode == "edit" %}Edit Job{% else %}New Job{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Recruiter</label>
+        {{ form.recruiter }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        {{ form.title }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Location</label>
+        {{ form.location }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        {{ form.description }}
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-outline-secondary" href="{% url 'adminpanel_jobs' %}">Cancel</a>
+</form>
+{% endblock %}

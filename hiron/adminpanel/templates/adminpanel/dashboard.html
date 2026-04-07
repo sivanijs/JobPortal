@@ -1,0 +1,83 @@
+{% extends "adminpanel/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="admin-card p-4 mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <h2 class="mb-1">Admin Dashboard</h2>
+            <div class="text-muted">Monitor users, approvals, jobs, and applications in one place.</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="pill-link" href="{% url 'adminpanel_users' %}">Manage Users</a>
+            <a class="pill-link" href="{% url 'adminpanel_jobs' %}">Manage Jobs</a>
+            <a class="pill-link" href="{% url 'adminpanel_applications' %}">View Applications</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card admin-card admin-kpi">
+            <div class="card-body">
+                <div class="kpi-label text-muted mb-1">Total Users</div>
+                <div class="display-6 fw-semibold">{{ total_users }}</div>
+                <span class="badge bg-primary-subtle text-primary">All accounts</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card admin-card admin-kpi">
+            <div class="card-body">
+                <div class="kpi-label text-muted mb-1">Pending Recruiters</div>
+                <div class="display-6 fw-semibold">{{ pending_recruiters }}</div>
+                <span class="badge bg-warning-subtle text-warning">Needs review</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card admin-card admin-kpi">
+            <div class="card-body">
+                <div class="kpi-label text-muted mb-1">Jobs</div>
+                <div class="display-6 fw-semibold">{{ total_jobs }}</div>
+                <span class="badge bg-success-subtle text-success">Active listings</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card admin-card admin-kpi">
+            <div class="card-body">
+                <div class="kpi-label text-muted mb-1">Applications</div>
+                <div class="display-6 fw-semibold">{{ total_applications }}</div>
+                <span class="badge bg-info-subtle text-info">Total received</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-lg-6">
+        <div class="card admin-card">
+            <div class="card-body">
+                <h5 class="mb-2">Quick Actions</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary" href="{% url 'adminpanel_users' %}">Approve Recruiters</a>
+                    <a class="btn btn-outline-secondary" href="{% url 'adminpanel_job_create' %}">Post Job</a>
+                    <a class="btn btn-outline-success" href="{% url 'adminpanel_applications' %}">Review Applications</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card admin-card">
+            <div class="card-body">
+                <h5 class="mb-2">Admin Tips</h5>
+                <ul class="mb-0">
+                    <li>Approve recruiters only after verification.</li>
+                    <li>Keep job posts clean and updated.</li>
+                    <li>Check application status regularly.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

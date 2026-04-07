@@ -1,0 +1,15 @@
+{% extends "adminpanel/base.html" %}
+{% block title %}Confirm Delete{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="mb-3">{{ title }}</h4>
+        <p>Are you sure you want to delete {{ object_name }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Delete</button>
+            <a class="btn btn-outline-secondary" href="{% url 'adminpanel_dashboard' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
