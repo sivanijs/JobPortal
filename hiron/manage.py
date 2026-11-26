@@ -1,22 +1,30 @@
 #!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
+"""Run the Django project from inside the legacy hiron folder."""
 import os
 import sys
+from pathlib import Path
 
 
 def main():
-    """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'hiron.settings')
+    current_dir = Path(__file__).resolve().parent
+    project_root = current_dir.parent
+
+    # Prefer the real project root so imports resolve like the root manage.py.
+    current_dir_text = str(current_dir)
+    sys.path = [path for path in sys.path if path != current_dir_text]
+    sys.path.insert(0, str(project_root))
+
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "hiron.hiron.settings")
+
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
-            "Couldn't import Django. Are you sure it's installed and "
-            "available on your PYTHONPATH environment variable? Did you "
-            "forget to activate a virtual environment?"
+            "Couldn't import Django. Activate the virtual environment first, "
+            "then install requirements if needed."
         ) from exc
     execute_from_command_line(sys.argv)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

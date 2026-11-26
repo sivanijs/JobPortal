@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hireon | Jobseeker Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #18212f;
+            --line: #d7dde8;
+            --paper: #ffffff;
+            --wash: #f4f7fb;
+            --teal: #0f766e;
+            --amber: #f4b740;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--wash);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            letter-spacing: 0;
+        }
+
+        .auth-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+        }
+
+        .story-panel {
+            display: flex;
+            align-items: flex-end;
+            padding: 48px;
+            color: #fff;
+            background:
+                linear-gradient(180deg, rgba(9, 28, 35, 0.24), rgba(9, 28, 35, 0.9)),
+                url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=80") center/cover;
+        }
+
+        .story-panel h1 {
+            max-width: 650px;
+            font-size: clamp(2.25rem, 5vw, 4.8rem);
+            line-height: 1;
+            font-weight: 850;
+        }
+
+        .story-panel p {
+            max-width: 560px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.05rem;
+        }
+
+        .auth-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background:
+                radial-gradient(circle at 88% 10%, rgba(244, 183, 64, 0.24), transparent 28%),
+                var(--wash);
+        }
+
+        .login-card {
+            width: min(100%, 470px);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 24px 55px rgba(24, 33, 47, 0.13);
+            padding: 34px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--teal);
+        }
+
+        .form-control {
+            min-height: 48px;
+            border-radius: 8px;
+            border-color: var(--line);
+        }
+
+        .form-control:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.14);
+        }
+
+        .btn-primary {
+            min-height: 48px;
+            background: var(--teal);
+            border-color: var(--teal);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: #115e59;
+            border-color: #115e59;
+        }
+
+        .quick-card {
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 8px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        .link-main {
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .story-panel {
+                min-height: 320px;
+                padding: 32px 24px;
+            }
+
+            .auth-panel {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="auth-shell">
+    <section class="story-panel">
+        <div>
+            <a class="brand text-white mb-4" href="{% url 'home' %}">
+                <span class="brand-mark">H</span>
+                Hireon
+            </a>
+            <h1>Welcome back to your next opportunity.</h1>
+            <p class="mt-3 mb-4">Sign in to apply for jobs, upload your resume, and track every application from your dashboard.</p>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="quick-card">
+                        <strong>One profile</strong>
+                        <div class="small mt-1">Use your saved details for faster applications.</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="quick-card">
+                        <strong>Live status</strong>
+                        <div class="small mt-1">Review every application from one place.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-panel">
+        <div class="login-card">
+            <a class="brand mb-4" href="{% url 'home' %}">
+                <span class="brand-mark">H</span>
+                Hireon
+            </a>
+
+            <div class="mb-4">
+                <p class="text-secondary mb-1">Jobseeker account</p>
+                <h2 class="fw-bold mb-2">Sign in</h2>
+                <p class="text-secondary mb-0">Continue to jobs, applications, and your dashboard.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between gap-3">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <a class="link-main text-decoration-none" href="{% url 'forgot_password' %}">Forgot?</a>
+                    </div>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4">Sign In</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="text-secondary">New to Hireon?</span>
+                <a class="link-main text-decoration-none" href="{% url 'jobseeker_register' %}">Create account</a>
+            </div>
+            <div class="text-center mt-3">
+                <a class="text-secondary text-decoration-none" href="{% url 'main_home' %}">Browse jobs without signing in</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

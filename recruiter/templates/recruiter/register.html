@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hireon | Recruiter Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #18212f;
+            --line: #d7dde8;
+            --paper: #ffffff;
+            --teal: #0f766e;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                linear-gradient(90deg, rgba(9, 28, 35, 0.86), rgba(9, 28, 35, 0.48)),
+                url("https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=80") center/cover fixed;
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            letter-spacing: 0;
+        }
+
+        .page-shell {
+            min-height: 100vh;
+            padding: 34px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-wrap {
+            width: min(100%, 900px);
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(24, 33, 47, 0.22);
+        }
+
+        .brand-panel {
+            padding: 34px;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(15, 118, 110, 0.95), rgba(24, 33, 47, 0.95));
+        }
+
+        .form-panel {
+            padding: 34px;
+            background: #fff;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--teal);
+        }
+
+        .brand-panel .brand-mark {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        label {
+            font-weight: 650;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .form-control:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.14);
+        }
+
+        .btn-primary {
+            min-height: 48px;
+            background: var(--teal);
+            border-color: var(--teal);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: #115e59;
+            border-color: #115e59;
+        }
+
+        .link-main {
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .register-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="page-shell">
+    <section class="register-wrap">
+        <aside class="brand-panel">
+            <a class="brand mb-5" href="{% url 'home' %}">
+                <span class="brand-mark">H</span>
+                Hireon
+            </a>
+            <h1 class="fw-bold mb-3">Create your employer workspace.</h1>
+            <p class="mb-4 opacity-75">Register your company, wait for admin approval, then start posting roles and reviewing applications.</p>
+            <div class="border-top border-light border-opacity-25 pt-4">
+                <p class="mb-2 fw-semibold">Recruiter tools</p>
+                <p class="mb-2 opacity-75">Post and manage job openings</p>
+                <p class="mb-2 opacity-75">Review candidate applications</p>
+                <p class="mb-0 opacity-75">Approval-based recruiter access</p>
+            </div>
+        </aside>
+
+        <div class="form-panel">
+            <h2 class="fw-bold mb-1">Recruiter Sign Up</h2>
+            <p class="text-secondary mb-4">All fields are required for approval review.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" value="{{ email|default:'' }}" placeholder="company@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="company" class="form-label">Company name</label>
+                    <input type="text" id="company" name="company" class="form-control" value="{{ company|default:'' }}" placeholder="Acme Careers" required>
+                </div>
+                <div class="mb-3">
+                    <label for="website" class="form-label">Company website</label>
+                    <input type="url" id="website" name="website" class="form-control" value="{{ website|default:'' }}" placeholder="https://company.com" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-2">Create Recruiter Account</button>
+            </form>
+
+            <p class="text-center text-secondary mt-3 mb-0">
+                Already approved?
+                <a href="{% url 'recruiter_login' %}" class="link-main text-decoration-none">Sign in</a>
+            </p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

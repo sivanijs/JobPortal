@@ -1,0 +1,113 @@
+{% extends "adminpanel/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <div class="text-primary text-uppercase small fw-semibold" style="letter-spacing: .12em;">Account directory</div>
+    <h2 class="mb-1">Users</h2>
+    <div class="text-muted">Manage administrators, recruiters, and job seekers separately.</div>
+</div>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-3">{{ filter_form.user_type }}</div>
+    <div class="col-md-3">{{ filter_form.approved }}</div>
+    <div class="col-md-3"><button class="btn btn-outline-primary" type="submit">Filter users</button></div>
+</form>
+
+<div class="card admin-card border-0 mb-4">
+    <div class="card-body p-0">
+        <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
+            <div>
+                <h4 class="mb-1">Administrators</h4>
+                <div class="text-muted small">Accounts with access to this admin panel.</div>
+            </div>
+            <span class="badge rounded-pill bg-dark-subtle text-dark">Admin accounts</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-4">ID</th><th>Email</th><th>Access</th><th class="text-end pe-4">Status</th></tr></thead>
+                <tbody>
+                {% for user in users %}
+                    {% if user.is_staff or user.is_superuser %}
+                    <tr>
+                        <td class="ps-4">#{{ user.id }}</td>
+                        <td class="fw-semibold">{{ user.email }}</td>
+                        <td><span class="badge rounded-pill bg-dark-subtle text-dark">Admin panel</span></td>
+                        <td class="text-end pe-4"><span class="text-success small fw-semibold">Active</span></td>
+                    </tr>
+                    {% endif %}
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No administrators found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card admin-card border-0 mb-4">
+    <div class="card-body p-0">
+        <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
+            <div>
+                <h4 class="mb-1">Recruiters</h4>
+                <div class="text-muted small">Review company accounts and manage approval.</div>
+            </div>
+            <span class="badge rounded-pill bg-primary-subtle text-primary">Recruiter accounts</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-4">ID</th><th>Email</th><th>Status</th><th class="text-end pe-4">Action</th></tr></thead>
+                <tbody>
+                {% for user in users %}
+                    {% if user.user_type == "recruiter" and not user.is_staff and not user.is_superuser %}
+                    <tr>
+                        <td class="ps-4">#{{ user.id }}</td>
+                        <td class="fw-semibold">{{ user.email }}</td>
+                        <td>{% if user.is_approved %}<span class="badge rounded-pill bg-success-subtle text-success">Approved</span>{% else %}<span class="badge rounded-pill bg-warning-subtle text-warning">Pending review</span>{% endif %}</td>
+                        <td class="text-end pe-4">
+                            <form method="post" action="{% url 'adminpanel_toggle_recruiter' user.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-primary" type="submit">{% if user.is_approved %}Revoke approval{% else %}Approve recruiter{% endif %}</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No recruiters found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card admin-card border-0">
+    <div class="card-body p-0">
+        <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
+            <div>
+                <h4 class="mb-1">Job Seekers</h4>
+                <div class="text-muted small">Registered candidates using the platform.</div>
+            </div>
+            <span class="badge rounded-pill bg-info-subtle text-info">Candidate accounts</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-4">ID</th><th>Email</th><th>Status</th><th class="text-end pe-4">Account</th></tr></thead>
+                <tbody>
+                {% for user in users %}
+                    {% if user.user_type == "jobseeker" %}
+                    <tr>
+                        <td class="ps-4">#{{ user.id }}</td>
+                        <td class="fw-semibold">{{ user.email }}</td>
+                        <td><span class="badge rounded-pill bg-success-subtle text-success">Active</span></td>
+                        <td class="text-end pe-4"><span class="text-muted small">No approval required</span></td>
+                    </tr>
+                    {% endif %}
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No job seekers found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

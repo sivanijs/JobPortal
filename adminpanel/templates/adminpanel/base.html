@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Palette override */
+        :root {
+            --p-bluegray: #b0c4de;
+            --p-lightblue: #add8e6;
+            --p-lavender: #e6e6fa;
+            --p-mauve: #b39eb5;
+            --p-sage: #b2beb5;
+            --p-rose: #c4aead;
+            --p-lightgray: #d3d3d3;
+        }
+        body {
+            background: var(--p-lavender);
+            color: #000;
+        }
+        a {
+            color: #0d6efd;
+        }
+        a:hover {
+            color: #0b5ed7;
+        }
+        .text-white,
+        .text-light,
+        .text-muted {
+            color: #000 !important;
+        }
+        .navbar,
+        .bg-dark,
+        .admin-topbar {
+            background: var(--p-bluegray) !important;
+        }
+        .bg-light {
+            background: var(--p-lavender) !important;
+        }
+        .card,
+        .admin-card {
+            background: var(--p-lightgray);
+            border: 1px solid var(--p-sage);
+        }
+        .btn,
+        .btn-primary,
+        .btn-success,
+        .btn-warning,
+        .btn-danger,
+        .btn-dark,
+        .btn-outline-light,
+        .btn-outline-dark,
+        .btn-outline-primary,
+        .btn-outline-warning,
+        .btn-outline-success {
+            background: var(--p-bluegray) !important;
+            border-color: var(--p-sage) !important;
+            color: #000 !important;
+        }
+        .badge,
+        .pill-link {
+            background: var(--p-lightblue) !important;
+            color: #000 !important;
+            border-color: var(--p-sage) !important;
+        }
+        footer {
+            background: var(--p-sage) !important;
+            color: #000 !important;
+        }
+        .admin-topbar {
+            border-bottom: 2px solid var(--p-sage);
+        }
+        .admin-brand {
+            color: #000 !important;
+        }
+        .admin-card {
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+        .admin-kpi {
+            border-left: 6px solid var(--p-mauve);
+        }
+        .admin-kpi .kpi-label {
+            color: #000;
+        }
+        .pill-link {
+            background: var(--p-lavender);
+            border: 1px solid var(--p-sage);
+        }
+        .pill-link:hover {
+            background: var(--p-rose);
+            border-color: var(--p-mauve);
+        }
+        .alert {
+            background: var(--p-lightblue);
+            border-color: var(--p-sage);
+            color: #000;
+        }
+        .alert-warning {
+            background: var(--p-rose);
+            border-color: var(--p-sage);
+        }
+        .btn {
+            border-radius: 10px;
+        }
+        :root {
+            --admin-bg: #f5f7fb;
+            --admin-dark: #0f172a;
+            --admin-accent: #2563eb;
+            --admin-accent-soft: #dbeafe;
+        }
+        body {
+            background: radial-gradient(1200px circle at 10% -10%, #e0f2fe 0%, var(--admin-bg) 55%) no-repeat;
+        }
+        .admin-topbar {
+            background: linear-gradient(90deg, #0f172a 0%, #111827 100%);
+        }
+        .admin-brand {
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+        .admin-card {
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+        .admin-kpi {
+            border-left: 4px solid var(--admin-accent);
+        }
+        .admin-kpi .kpi-label {
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.7rem;
+        }
+        .pill-link {
+            background: #fff;
+            border-radius: 999px;
+            padding: 6px 14px;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .pill-link:hover {
+            border-color: var(--admin-accent);
+            color: var(--admin-accent);
+        }
+        body { font-family: "DM Sans", sans-serif; color: #14213d; }
+        h1, h2, h3, h4, h5, .admin-brand { font-family: "Space Grotesk", sans-serif; }
+        .admin-topbar { padding: 12px 0; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+        .admin-brand { font-size: 1.25rem; }
+        .admin-card { background: rgba(255,255,255,.92); border: 1px solid #e2e8f0; }
+        .table { --bs-table-bg: transparent; }
+        .table thead th { color: #64748b; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; border-bottom-width: 1px; }
+        .table tbody tr { border-color: #edf1f5; }
+        .table tbody tr:hover { background: #f7fbfa; }
+        .btn { border-radius: 11px; font-weight: 600; }
+        .form-control, .form-select { border-color: #dbe3ea; border-radius: 10px; padding: .7rem .85rem; }
+        .form-control:focus, .form-select:focus { border-color: #0f766e; box-shadow: 0 0 0 .2rem rgba(15,118,110,.14); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark admin-topbar">
+    <div class="container-fluid">
+        <a class="navbar-brand admin-brand" href="{% url 'adminpanel_dashboard' %}">Hiron Admin</a>
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm" href="{% url 'adminpanel_users' %}">Users</a>
+            <a class="btn btn-outline-light btn-sm" href="{% url 'adminpanel_jobs' %}">Jobs</a>
+            <a class="btn btn-outline-light btn-sm" href="{% url 'adminpanel_applications' %}">Applications</a>
+            <a class="btn btn-warning btn-sm" href="{% url 'adminpanel_logout' %}">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if admin_notifications_count %}
+        <div class="alert alert-warning">
+            <div class="fw-semibold mb-1">Approval Requests</div>
+            <ul class="mb-0">
+                {% for note in admin_notifications %}
+                    <li>{{ note.message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company Profile | Hireon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink:#14213d; --muted:#697386; --paper:#f6f8fb; --line:#e4e8ef; --navy:#172b4d; --blue:#2f6fed; --mint:#c9f3df; --lime:#b7ef5b; }
+        * { box-sizing: border-box; }
+        body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",sans-serif; }
+        .shell { min-height:100vh; padding:28px 20px 56px; }
+        .topbar,.content { max-width:1080px; margin:0 auto; }
+        .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:42px; }
+        .brand { color:var(--ink); font:700 25px "Space Grotesk",sans-serif; letter-spacing:-1px; text-decoration:none; }
+        .brand span { color:var(--blue); }
+        .back-link { color:var(--muted); font-size:14px; font-weight:600; text-decoration:none; }
+        .back-link:hover { color:var(--blue); }
+        .eyebrow { color:var(--blue); font-size:12px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; }
+        h1 { margin:8px 0 10px; font:700 clamp(32px,5vw,52px) "Space Grotesk",sans-serif; letter-spacing:-2px; line-height:1.05; }
+        .intro { max-width:560px; color:var(--muted); line-height:1.7; }
+        .layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr); gap:24px; margin-top:32px; }
+        .card { border:1px solid var(--line); border-radius:24px; background:#fff; box-shadow:0 18px 45px rgba(24,43,77,.08); }
+        .details { padding:34px; }
+        .card-title { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; border-bottom:1px solid var(--line); padding-bottom:22px; }
+        h2,h3 { margin:0; font-family:"Space Grotesk",sans-serif; }
+        h2 { font-size:23px; } h3 { font-size:18px; }
+        .status { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px; background:var(--mint); color:#176245; font-size:12px; font-weight:700; white-space:nowrap; }
+        .status.waiting { background:#fff0c8; color:#8a5a00; }
+        .status:before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+        .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px 22px; padding:28px 0; }
+        .label { margin-bottom:7px; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; }
+        .value { font-size:16px; font-weight:600; overflow-wrap:anywhere; }
+        .value a { color:var(--blue); text-decoration:none; } .value a:hover { text-decoration:underline; }
+        .actions { display:flex; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:24px; }
+        .button { display:inline-flex; justify-content:center; align-items:center; min-height:46px; padding:0 18px; border:0; border-radius:12px; font:700 14px "DM Sans",sans-serif; text-decoration:none; cursor:pointer; }
+        .button.primary { background:var(--navy); color:#fff; } .button.primary:hover { background:var(--blue); }
+        .button.secondary { background:#edf2fa; color:var(--ink); } .button.secondary:hover { background:#dce6f6; }
+        .side-card { padding:28px; background:var(--navy); color:#fff; overflow:hidden; position:relative; }
+        .side-card:after { content:""; position:absolute; width:180px; height:180px; right:-75px; top:-70px; border-radius:50%; background:var(--lime); opacity:.9; }
+        .side-card h3 { position:relative; z-index:1; max-width:210px; font-size:25px; line-height:1.2; }
+        .side-card p { position:relative; z-index:1; margin:18px 0 30px; color:#c7d2e5; line-height:1.65; font-size:14px; }
+        .side-card .button { position:relative; z-index:1; background:var(--lime); color:var(--ink); }
+        .side-card .button:hover { background:#d1ff8a; }
+        .edit-panel { display:none; margin-top:24px; padding:28px; background:#f9fbfe; }
+        .edit-panel.open { display:block; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:22px 0; }
+        .field label { display:block; margin-bottom:7px; color:var(--muted); font-size:13px; font-weight:700; }
+        .field input { width:100%; padding:13px 14px; border:1px solid #d7deea; border-radius:10px; color:var(--ink); background:#fff; font:inherit; outline:none; }
+        .field input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,111,237,.13); }
+        @media (max-width:720px) { .shell { padding:20px 16px 40px; } .topbar { margin-bottom:34px; } .layout,.info-grid,.form-row { grid-template-columns:1fr; } .details,.side-card { padding:24px; } .card-title { flex-direction:column; } .actions .button { width:100%; } }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <nav class="topbar" aria-label="Profile navigation">
+            <a class="brand" href="{% url 'recruiter_dashboard' %}">hire<span>on</span></a>
+            <a class="back-link" href="{% url 'recruiter_dashboard' %}">Back to dashboard</a>
+        </nav>
+        <section class="content">
+            <div class="eyebrow">Recruiter workspace</div>
+            <h1>Company profile</h1>
+            <p class="intro">Keep your company information current so candidates know who they are applying to.</p>
+            <div class="layout">
+                <article class="card details">
+                    <div class="card-title">
+                        <div><h2>{{ profile.company_name }}</h2><p class="intro">Your public recruiter information</p></div>
+                        {% if request.user.is_approved %}<span class="status">Approved account</span>{% else %}<span class="status waiting">Approval pending</span>{% endif %}
+                    </div>
+                    <div class="info-grid">
+                        <div><div class="label">Company name</div><div class="value">{{ profile.company_name }}</div></div>
+                        <div><div class="label">Email address</div><div class="value">{{ request.user.email }}</div></div>
+                        <div><div class="label">Website</div><div class="value">{% if profile.website %}<a href="{{ profile.website }}" target="_blank" rel="noopener">Visit company website</a>{% else %}<span style="color:var(--muted);">Not added yet</span>{% endif %}</div></div>
+                        <div><div class="label">Account type</div><div class="value">Recruiter account</div></div>
+                    </div>
+                    <div class="actions">
+                        <button class="button primary" type="button" id="editBtn">Edit profile</button>
+                        <a class="button secondary" href="{% url 'recruiter_dashboard' %}">Return to dashboard</a>
+                    </div>
+                    <div class="card edit-panel" id="editPanel">
+                        <h3>Update company details</h3>
+                        <form method="post" action="{% url 'edit_recruiter_profile' %}">
+                            {% csrf_token %}
+                            <div class="form-row">
+                                <div class="field"><label for="companyName">Company name</label><input id="companyName" type="text" name="company_name" value="{{ profile.company_name }}" required></div>
+                                <div class="field"><label for="website">Website</label><input id="website" type="url" name="website" value="{{ profile.website|default:'' }}" placeholder="https://example.com"></div>
+                            </div>
+                            <div class="actions"><button class="button primary" type="submit">Save changes</button><button class="button secondary" type="button" id="cancelBtn">Cancel</button></div>
+                        </form>
+                    </div>
+                </article>
+                <aside class="card side-card">
+                    <h3>Ready to find your next great hire?</h3>
+                    <p>Post a clear, compelling role and start building your candidate pipeline.</p>
+                    {% if request.user.is_approved %}<a class="button" href="{% url 'post_job' %}">Post a new job</a>{% else %}<span class="button" style="background:#50617d;color:#dce6f6;cursor:not-allowed;">Waiting for approval</span>{% endif %}
+                </aside>
+            </div>
+        </section>
+    </main>
+    <script>
+        const editBtn = document.getElementById('editBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const editPanel = document.getElementById('editPanel');
+        editBtn.addEventListener('click', () => { editPanel.classList.add('open'); editPanel.scrollIntoView({ behavior:'smooth', block:'nearest' }); document.getElementById('companyName').focus(); });
+        cancelBtn.addEventListener('click', () => editPanel.classList.remove('open'));
+    </script>
+</body>
+</html>

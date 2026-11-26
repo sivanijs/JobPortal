@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hireon | Explore Jobs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #18212f;
+            --line: #d7dde8;
+            --paper: #ffffff;
+            --wash: #f4f7fb;
+            --teal: #0f766e;
+        }
+
+        body {
+            background: var(--wash);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            letter-spacing: 0;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--teal);
+            font-weight: 800;
+        }
+
+        .page-header {
+            background:
+                linear-gradient(90deg, rgba(24, 33, 47, 0.92), rgba(24, 33, 47, 0.68)),
+                url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80") center/cover;
+            color: #fff;
+            padding: 76px 0 104px;
+        }
+
+        .search-panel {
+            margin-top: -56px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 18px 42px rgba(24, 33, 47, 0.14);
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            border-color: var(--teal);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: #115e59;
+            border-color: #115e59;
+        }
+
+        .job-card {
+            height: 100%;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(24, 33, 47, 0.1);
+        }
+
+        .job-card .badge {
+            background: #e7f7f4;
+            color: var(--teal);
+        }
+
+        .empty-state {
+            border: 1px dashed var(--line);
+            border-radius: 8px;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'home' %}">
+            <span class="brand-mark">H</span>
+            Hireon
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+            {% if user.is_authenticated %}
+                {% if user.user_type == "jobseeker" %}
+                    <a href="{% url 'jobseeker_dashboard' %}" class="btn btn-outline-secondary">Dashboard</a>
+                {% elif user.user_type == "recruiter" %}
+                    <a href="{% url 'recruiter_dashboard' %}" class="btn btn-outline-secondary">Dashboard</a>
+                    <a href="{% url 'post_job' %}" class="btn btn-primary">Post Job</a>
+                {% endif %}
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline-secondary">Login</a>
+                <a href="{% url 'jobseeker_register' %}" class="btn btn-primary">Join as Jobseeker</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <span class="badge text-bg-light mb-3">Explore jobs</span>
+        <h1 class="display-5 fw-bold mb-2">Find your next role</h1>
+        <p class="lead mb-0">Search curated openings and apply in seconds.</p>
+    </div>
+</header>
+
+<main class="container pb-5">
+    <form method="get" class="search-panel p-3 p-md-4 mb-5">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold" for="q">Role or keyword</label>
+                <input type="text" id="q" name="q" class="form-control form-control-lg" placeholder="Python developer">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold" for="location">Location</label>
+                <input type="text" id="location" name="location" class="form-control form-control-lg" placeholder="Remote, Kochi, Chennai">
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="h4 fw-bold mb-1">{{ jobs|length }} job{{ jobs|length|pluralize }} found</h2>
+            <p class="text-secondary mb-0">Sorted by newest postings first.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for job in jobs %}
+            <div class="col-md-6 col-lg-4">
+                <article class="job-card p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between gap-3 mb-3">
+                        <span class="badge">Open role</span>
+                        <span class="small text-secondary">{{ job.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-1">{{ job.title }}</h3>
+                    <p class="text-secondary mb-2">{{ job.recruiter.company_name }}</p>
+                    <p class="fw-semibold mb-3">{{ job.location }}</p>
+                    <p class="text-secondary">{{ job.description|truncatewords:28 }}</p>
+                    <div class="mt-auto">
+                        {% if user.is_authenticated and user.user_type == "recruiter" %}
+                            <button class="btn btn-outline-secondary w-100" disabled>Recruiter account</button>
+                        {% else %}
+                            <a href="{% url 'apply_job' job.id %}" class="btn btn-primary w-100">Apply Now</a>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state p-5 text-center">
+                    <h2 class="h4 fw-bold">No jobs found</h2>
+                    <p class="text-secondary mb-3">Try a different keyword or check back later.</p>
+                    <a class="btn btn-primary" href="{% url 'job_list' %}">Clear Search</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>

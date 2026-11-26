@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hireon | Jobs and Hiring</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #18212f;
+            --muted: #667085;
+            --line: #d7dde8;
+            --paper: #ffffff;
+            --wash: #f4f7fb;
+            --teal: #0f766e;
+            --coral: #e85d4f;
+            --amber: #f4b740;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--wash);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            letter-spacing: 0;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--teal);
+            font-weight: 800;
+        }
+
+        .hero {
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(11, 32, 38, 0.88), rgba(11, 32, 38, 0.54)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80") center/cover;
+            color: #fff;
+            padding: 104px 0 56px;
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            font-size: clamp(2.5rem, 6vw, 5.25rem);
+            line-height: 0.98;
+            font-weight: 850;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.1rem;
+        }
+
+        .search-panel {
+            max-width: 980px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 22px 55px rgba(24, 33, 47, 0.16);
+            margin-top: -42px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            border-color: var(--teal);
+        }
+
+        .btn-primary:hover {
+            background: #115e59;
+            border-color: #115e59;
+        }
+
+        .btn-coral {
+            background: var(--coral);
+            border-color: var(--coral);
+            color: #fff;
+        }
+
+        .metric {
+            border-left: 4px solid var(--amber);
+            background: #fff;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .job-card {
+            height: 100%;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .job-card .badge {
+            background: #e7f7f4;
+            color: var(--teal);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'home' %}">
+            <span class="brand-mark">H</span>
+            Hireon
+        </a>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            <a class="btn btn-outline-secondary" href="{% url 'main_home' %}">Jobs</a>
+            <a class="btn btn-outline-secondary" href="{% url 'recruiter_login' %}">Recruiter</a>
+            <a class="btn btn-primary" href="{% url 'jobseeker_login' %}">Sign in</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <span class="badge text-bg-light mb-3">Job portal for candidates and recruiters</span>
+        <h1>Find serious roles. Hire serious talent.</h1>
+        <p class="mt-4">Hireon brings job discovery, recruiter posting, resume applications, approval flows, and admin controls into one focused Django application.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="{% url 'main_home' %}" class="btn btn-primary btn-lg">Explore Jobs</a>
+            <a href="{% url 'recruiter_register' %}" class="btn btn-coral btn-lg">Post a Job</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="container">
+        <form class="search-panel p-3 p-md-4 mx-auto" action="{% url 'main_home' %}" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold" for="q">Role or keyword</label>
+                    <input class="form-control form-control-lg" id="q" name="q" placeholder="Python developer">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold" for="location">Location</label>
+                    <input class="form-control form-control-lg" id="location" name="location" placeholder="Kochi, Bengaluru, remote">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary btn-lg" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="h3 mb-1">Fast</div>
+                    <div class="text-secondary">Apply with a resume and track every application from your dashboard.</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="h3 mb-1">Curated</div>
+                    <div class="text-secondary">Recruiter approval keeps job posting controlled and useful.</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="h3 mb-1">Managed</div>
+                    <div class="text-secondary">Admins can review users, jobs, and applications from one panel.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pb-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <div>
+                <h2 class="fw-bold mb-1">Latest Jobs</h2>
+                <p class="text-secondary mb-0">Fresh opportunities from approved recruiters.</p>
+            </div>
+            <a href="{% url 'main_home' %}" class="btn btn-outline-secondary">View all</a>
+        </div>
+        <div class="row g-3">
+            {% for job in featured_jobs %}
+                <div class="col-md-4">
+                    <article class="job-card p-4">
+                        <span class="badge mb-3">Open role</span>
+                        <h3 class="h5 fw-bold">{{ job.title }}</h3>
+                        <p class="text-secondary mb-2">{{ job.recruiter.company_name }}</p>
+                        <p class="mb-3">{{ job.location }}</p>
+                        <a href="{% url 'main_home' %}" class="btn btn-primary w-100">View Details</a>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="job-card p-4 text-center text-secondary">No jobs posted yet.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>Copyright 2026 Hireon Job Portal.</span>
+        <span>Built with Django.</span>
+    </div>
+</footer>
+</body>
+</html>
