@@ -11,6 +11,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from .models import RecruiterProfile
 from .models import RecruiterProfile, Job
+from .forms import RecruiterProfileEditForm
 
 
 
@@ -92,8 +93,11 @@ def recruiter_dashboard(request):
     total_applications = JobApplication.objects.filter(job__recruiter=recruiter_profile).count()
     pending_applications = JobApplication.objects.filter(
         job__recruiter=recruiter_profile,
-        status='pending'   # change if your field name is different
+        status='screened'
     ).count()
+    recent_applications = JobApplication.objects.filter(
+        job__recruiter=recruiter_profile
+    ).select_related('job', 'jobseeker').order_by('-applied_at')[:5]
 
     notifications = Notification.objects.filter(user=request.user, is_read=False).order_by('-created_at')
     if notifications.exists():
@@ -106,6 +110,7 @@ def recruiter_dashboard(request):
         'total_jobs': total_jobs,
         'total_applications': total_applications,
         'pending_applications': pending_applications,
+        'recent_applications': recent_applications,
         'notifications': notifications,
     })
 
@@ -233,6 +238,8 @@ def recruiter_login(request):
 
 @login_required
 def recruiter_profile(request):
+    if request.user.user_type != 'recruiter':
+        return redirect('home')
     profile = get_object_or_404(RecruiterProfile, user=request.user)
     return render(request, 'recruiter/profile.html', {'profile': profile})
 from django.shortcuts import render, redirect
@@ -240,12 +247,22 @@ from django.contrib.auth.decorators import login_required
 
 @login_required
 def edit_recruiter_profile(request):
-    profile = request.user.recruiterprofile  # adjust to your model name
-    if request.method == "POST":
-        company_name = request.POST.get('company_name')
-        website = request.POST.get('website')
-        profile.company_name = company_name
-        profile.website = website
-        profile.save()
+    if request.user.user_type != 'recruiter':
+        return redirect('home')
+
+    profile = get_object_or_404(RecruiterProfile, user=request.user)
+    form = RecruiterProfileEditForm(
+        request.POST or None,
+        instance=profile,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Company profile updated.")
         return redirect('recruiter_profile')
-    return render(request, 'recruiter/edit_profile.html', {'profile': profile})
+
+    return render(request, 'recruiter/profile.html', {
+        'profile': profile,
+        'form': form,
+        'edit_mode': True,
+    })

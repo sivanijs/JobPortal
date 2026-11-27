@@ -47,6 +47,7 @@
         .side-card .button:hover { background:#d1ff8a; }
         .edit-panel { display:none; margin-top:24px; padding:28px; background:#f9fbfe; }
         .edit-panel.open { display:block; }
+        .field-error { margin-top:6px; color:#b42318; font-size:13px; }
         .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:22px 0; }
         .field label { display:block; margin-bottom:7px; color:var(--muted); font-size:13px; font-weight:700; }
         .field input { width:100%; padding:13px 14px; border:1px solid #d7deea; border-radius:10px; color:var(--ink); background:#fff; font:inherit; outline:none; }
@@ -80,13 +81,14 @@
                         <button class="button primary" type="button" id="editBtn">Edit profile</button>
                         <a class="button secondary" href="{% url 'recruiter_dashboard' %}">Return to dashboard</a>
                     </div>
-                    <div class="card edit-panel" id="editPanel">
+                    <div class="card edit-panel{% if edit_mode %} open{% endif %}" id="editPanel">
                         <h3>Update company details</h3>
+                        {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors|striptags }}</div>{% endif %}
                         <form method="post" action="{% url 'edit_recruiter_profile' %}">
                             {% csrf_token %}
                             <div class="form-row">
-                                <div class="field"><label for="companyName">Company name</label><input id="companyName" type="text" name="company_name" value="{{ profile.company_name }}" required></div>
-                                <div class="field"><label for="website">Website</label><input id="website" type="url" name="website" value="{{ profile.website|default:'' }}" placeholder="https://example.com"></div>
+                                <div class="field"><label for="companyName">Company name</label><input id="companyName" type="text" name="company_name" value="{% if form %}{{ form.company_name.value|default:'' }}{% else %}{{ profile.company_name }}{% endif %}" required>{% if form.company_name.errors %}<div class="field-error">{{ form.company_name.errors|striptags }}</div>{% endif %}</div>
+                                <div class="field"><label for="website">Website</label><input id="website" type="url" name="website" value="{% if form %}{{ form.website.value|default:'' }}{% else %}{{ profile.website|default:'' }}{% endif %}" placeholder="https://example.com">{% if form.website.errors %}<div class="field-error">{{ form.website.errors|striptags }}</div>{% endif %}</div>
                             </div>
                             <div class="actions"><button class="button primary" type="submit">Save changes</button><button class="button secondary" type="button" id="cancelBtn">Cancel</button></div>
                         </form>

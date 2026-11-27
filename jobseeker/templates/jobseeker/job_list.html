@@ -127,11 +127,11 @@
         <div class="row g-3 align-items-end">
             <div class="col-md-5">
                 <label class="form-label fw-semibold" for="q">Role or keyword</label>
-                <input type="text" id="q" name="q" class="form-control form-control-lg" placeholder="Python developer">
+                <input type="text" id="q" name="q" value="{{ query }}" class="form-control form-control-lg" placeholder="Python developer">
             </div>
             <div class="col-md-5">
                 <label class="form-label fw-semibold" for="location">Location</label>
-                <input type="text" id="location" name="location" class="form-control form-control-lg" placeholder="Remote, Kochi, Chennai">
+                <input type="text" id="location" name="location" value="{{ location }}" class="form-control form-control-lg" placeholder="Remote, Kochi, Chennai">
             </div>
             <div class="col-md-2 d-grid">
                 <button type="submit" class="btn btn-primary btn-lg">Search</button>

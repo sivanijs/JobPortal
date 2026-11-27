@@ -52,17 +52,23 @@ def job_list(request):
     q = (request.GET.get("q") or "").strip()
     location = (request.GET.get("location") or "").strip()
 
-    jobs = Job.objects.all()
-    if q or location:
-        filters = Q()
-        if q:
-            filters &= Q(title__icontains=q)
-        if location:
-            filters &= Q(location__icontains=location)
-        jobs = jobs.filter(filters)
+    jobs = Job.objects.select_related('recruiter').filter(
+        recruiter__is_approved=True,
+        recruiter__user__is_approved=True,
+    )
+    if q:
+        jobs = jobs.filter(
+            Q(title__icontains=q) | Q(description__icontains=q)
+        )
+    if location:
+        jobs = jobs.filter(location__icontains=location)
 
     jobs = jobs.order_by('-created_at')
-    return render(request, 'jobseeker/job_list.html', {'jobs': jobs})
+    return render(request, 'jobseeker/job_list.html', {
+        'jobs': jobs,
+        'query': q,
+        'location': location,
+    })
 
 
 # ================== APPLY FOR JOB ==================
