@@ -14,6 +14,7 @@ from .forms import JobSeekerRegisterForm
 from django.contrib.auth import get_user_model
 from django.shortcuts import render, redirect
 from django.contrib import messages
+import random
 
 User = get_user_model()
 
