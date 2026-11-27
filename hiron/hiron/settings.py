@@ -151,3 +151,4 @@ LOGIN_REDIRECT_URL = 'main_home'
 LOGOUT_REDIRECT_URL = 'login'
 AUTHENTICATION_BACKENDS = ['django.contrib.auth.backends.ModelBackend']
 CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
+EMAIL_TIMEOUT = 5
